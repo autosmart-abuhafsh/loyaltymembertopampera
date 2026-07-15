@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RM Padang Loyalty</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0f172a; /* Menyamakan warna background Apps Script */
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- GANTI SRC DI BAWAH DENGAN URL WEB APP ANDA YANG BARU -->
+    <iframe src="https://script.google.com/macros/s/AKfycbybr1nFWF472vUBv34CD-r76B6M7CQKcjbjtQs9ONqKxeJ1E6h9JB8V9wY_xch-c_ej/exec"></iframe>
+</body>
+</html>
+
+---
+🚀 **ZettBOT Idea:**
+* **Logic & Functionality:** Dengan menambahkan `.setXFrameOptionsMode(ALLOWALL)`, Google melepaskan proteksi anti-iframe untuk halaman ini. Ini adalah cara termudah dan paling minim risiko (bebas bug) untuk menampilkan Apps Script murni di domain GitHub.
+* **User Experience (UX):** Pengunjung yang membuka `autosmart-abuhafsh.github.io` akan melihat UI aplikasi 100% penuh seolah-olah itu adalah website GitHub itu sendiri, tanpa mengetahui bahwa itu sedang memuat dari Google.
+* **Penyebab Error Sebelumnya:** Error `docs.google.com` pada screenshot Anda terjadi karena Apps Script mendeteksi bahwa ia butuh otorisasi login, yang memicu *redirect* ke halaman login Google. Halaman login Google memiliki sistem anti-iframe yang sangat ketat (`sameorigin`). Pengaturan "Execute as Me" + "Access Anyone" akan mencegah halaman login Google muncul di dalam iframe.
